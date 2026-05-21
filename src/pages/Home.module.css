@@ -1,16 +1,19 @@
 /* ===== CONTENEDOR PRINCIPAL ===== */
 .container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 2rem 2.5rem 5rem;
+    padding: 0 3rem 4rem;
 }
 
 .content {
-    background: rgba(220, 217, 205, 0.82);
+    background:
+        radial-gradient(120% 100% at 18% 0%, rgba(196, 95, 82, 0.16) 0%, transparent 42%),
+        radial-gradient(120% 100% at 82% 10%, rgba(176, 141, 59, 0.12) 0%, transparent 40%),
+        rgba(220, 217, 205, 0.82);
     backdrop-filter: blur(20px) saturate(140%) brightness(1.03);
     -webkit-backdrop-filter: blur(20px) saturate(140%) brightness(1.03);
     border-radius: 2rem;
-    padding: 3rem;
+    padding: 2.5rem 4rem 4rem;
     box-shadow:
         0 14px 30px rgba(0, 0, 0, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -18,25 +21,43 @@
 
 /* ===== HEADER ===== */
 .header {
-    margin-bottom: 2.5rem;
+    margin-top: 1rem;
+    margin-bottom: 0.75rem;
 }
 
 .sectionTitle {
     font-family: 'Zilla Slab', serif;
-    font-size: 3rem;
+    font-size: 3.2rem;
     font-weight: 700;
     margin-bottom: 0.4rem;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     color: rgb(28, 25, 23);
     line-height: 1.1;
 }
 
+.sectionKicker {
+    position: fixed;
+    top: 1.75rem;
+    right: 2.25rem;
+    z-index: 60;
+
+    font-family: 'Zilla Slab', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+
+    color: rgba(28, 25, 23, 0.75);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+}
+
 .sectionSubtitle {
-    font-family: 'Roboto Condensed', sans-serif;
-    font-size: 1.05rem;
-    color: rgba(68, 64, 60, 0.85);
-    font-weight: 300;
-    letter-spacing: 0.01em;
+    font-size: 1.125rem;
+    color: rgb(68, 64, 60);
+    text-align: justify;
+    margin-bottom: 3.5rem;
+    line-height: 1.7;
 }
 
 /* ===== CARRUSEL ===== */
@@ -46,11 +67,11 @@
 
 .carouselLabel {
     font-family: 'Roboto Condensed', sans-serif;
-    font-size: 0.78rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(28, 25, 23, 0.5);
+    color: rgb(28, 25, 23);
     margin-bottom: 1rem;
 }
 
@@ -227,8 +248,13 @@
     transform: scale(1.08);
 }
 
-.carouselBtnPrev { left: 20px; }
-.carouselBtnNext { right: 20px; }
+.carouselBtnPrev {
+    left: 20px;
+}
+
+.carouselBtnNext {
+    right: 20px;
+}
 
 .carouselDots {
     position: absolute;
@@ -268,20 +294,20 @@
 
 .whySectionTitle {
     font-family: 'Zilla Slab', serif;
-    font-size: 2.2rem;
+    font-size: 2rem;
     font-weight: 700;
     color: rgb(28, 25, 23);
     margin-bottom: 0.4rem;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.05em;
 }
 
 .whySectionDesc {
     font-family: 'Roboto Condensed', sans-serif;
-    font-size: 0.95rem;
-    color: rgba(68, 64, 60, 0.8);
-    font-weight: 300;
-    margin-bottom: 1.8rem;
-    max-width: 560px;
+    font-size: 1rem;
+    color: rgba(68, 64, 60, 0.82);
+    margin: 0 0 1.8rem;
+    line-height: 1.7;
+    max-width: 100%;
 }
 
 .whyGrid {
@@ -291,25 +317,32 @@
 }
 
 .whyCard {
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, var(--card-color-soft, rgba(127, 144, 124, 0.12)) 0%, rgba(255, 255, 255, 0.6) 55%),
+        rgba(255, 255, 255, 0.52);
+    border: 1px solid var(--card-color-border, rgba(127, 144, 124, 0.2));
     border-radius: 1.2rem;
     padding: 1.6rem 1.4rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .whyCard:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
 }
 
-.whyIcon {
-    font-size: 2rem;
-    line-height: 1;
+.whyAccent {
+    width: 2.75rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: var(--card-color, #7f907c);
+    box-shadow: 0 0 0 6px var(--card-color-soft, rgba(127, 144, 124, 0.12));
 }
 
 .whyCard h3 {
@@ -321,11 +354,9 @@
 }
 
 .whyCard p {
-    font-family: 'Roboto Condensed', sans-serif;
-    font-size: 0.88rem;
-    color: rgba(68, 64, 60, 0.85);
-    line-height: 1.65;
-    font-weight: 300;
+    font-size: 0.95rem;
+    color: rgba(68, 64, 60, 0.84);
+    line-height: 1.7;
     margin: 0;
 }
 
@@ -347,7 +378,9 @@
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* ===== EMPTY STATE ===== */
@@ -363,7 +396,7 @@
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
     .container {
-        padding: 1.5rem 1.5rem 4rem;
+        padding: 0 1.5rem 4rem;
     }
 
     .content {
@@ -394,7 +427,7 @@
 
 @media (max-width: 640px) {
     .container {
-        padding: 5rem 1rem 3rem;
+        padding: 0 1rem 3rem;
     }
 
     .content {
@@ -429,8 +462,13 @@
         height: 34px;
     }
 
-    .carouselBtnPrev { left: 12px; }
-    .carouselBtnNext { right: 12px; }
+    .carouselBtnPrev {
+        left: 12px;
+    }
+
+    .carouselBtnNext {
+        right: 12px;
+    }
 
     .whyGrid {
         grid-template-columns: 1fr;

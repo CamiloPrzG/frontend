@@ -3,17 +3,20 @@
 .container {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 2.5rem 3rem 4rem;
+    padding: 0 3rem 4rem;
 }
 
 /* ================= HOJA TIPO PAPEL ================= */
 
 .content {
-    background: rgba(220, 217, 205, 0.82);
+    background:
+        radial-gradient(120% 100% at 20% 0%, rgba(176, 141, 59, 0.16) 0%, transparent 42%),
+        radial-gradient(120% 100% at 86% 12%, rgba(196, 95, 82, 0.10) 0%, transparent 40%),
+        rgba(220, 217, 205, 0.82);
     backdrop-filter: blur(20px) saturate(140%) brightness(1.03);
     -webkit-backdrop-filter: blur(20px) saturate(140%) brightness(1.03);
     border-radius: 2rem;
-    padding: 4rem;
+    padding: 2.5rem 4rem 4rem;
     box-shadow:
         0 14px 30px rgba(0, 0, 0, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -22,7 +25,7 @@
 /* ================= HEADER ================= */
 
 .sectionHeader {
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
 }
 
 .title {
@@ -92,39 +95,48 @@
 
 .eventoContent {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 3rem;
-}
-
-.withMap {
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 1.05fr 1fr;
+    grid-template-rows: auto auto;
     grid-template-areas:
-        "text image"
-        "map map";
-    gap: 2.5rem 3rem;
+        "leftTop rightTop"
+        "leftBottom rightBottom";
+    gap: 1.5rem 2.4rem;
 }
 
-.textBlock {
+.leftTop {
+    grid-area: leftTop;
     display: flex;
     flex-direction: column;
-    gap: 1.4rem;
+    gap: 1rem;
+}
+
+.leftBottom {
+    grid-area: leftBottom;
+    display: flex;
+    align-items: flex-start;
 }
 
 .badgeRow {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.8rem;
+    gap: 0.55rem;
 }
 
 .badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    background: #0c0c0c;
-    color: #fff;
-    padding: 0.65rem 1.4rem;
-    border-radius: 2rem;
-    font-size: 0.95rem;
+    gap: 0.35rem;
+    background: rgba(54, 51, 47, 0.9);
+    color: rgba(255, 255, 255, 0.92);
+    padding: 0.48rem 0.95rem;
+    border-radius: 1.5rem;
+    font-size: 0.82rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.badge svg {
+    width: 14px;
+    height: 14px;
 }
 
 .eventoTitle {
@@ -148,14 +160,17 @@
     line-height: 1.7;
 }
 
-.mediaSection {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+.rightTop {
+    grid-area: rightTop;
+}
+
+.rightBottom {
+    grid-area: rightBottom;
 }
 
 .imageContainer {
-    height: 260px;
+    --media-height: 260px;
+    height: var(--media-height);
     border-radius: 1.2rem;
     overflow: hidden;
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
@@ -175,32 +190,33 @@
 
 .mapContainer {
     width: 100%;
-    height: 300px;
+    height: var(--media-height, 260px);
     border-radius: 1.2rem;
     overflow: hidden;
     border: 1px solid rgba(0, 0, 0, 0.08);
     box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
 }
 
-.withMap .textBlock {
-    grid-area: text;
+.mediaPlaceholder {
+    height: var(--media-height, 260px);
+    border-radius: 1.2rem;
+    border: 1px dashed rgba(90, 84, 75, 0.28);
+    background: rgba(255, 255, 255, 0.46);
+    color: rgba(68, 64, 60, 0.72);
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
 }
 
-.withMap .mediaSection {
-    display: contents;
-}
-
-.withMap .imageContainer {
-    grid-area: image;
-}
-
-.withMap .mapContainer {
-    grid-area: map;
+.noMap .rightTop {
+    grid-row: span 2;
 }
 
 /* ================= LOADING & ERROR ================= */
 
-.loading, .error, .emptyState {
+.loading,
+.error,
+.emptyState {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -219,7 +235,9 @@
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .emptyState {
@@ -233,20 +251,21 @@
 
 @media (max-width: 1024px) {
     .content {
-        padding: 3rem;
+        padding: 2rem 2.5rem 3rem;
     }
 
     .eventoContent {
         grid-template-columns: 1fr;
+        grid-template-areas:
+            "leftTop"
+            "rightTop"
+            "rightBottom"
+            "leftBottom";
+        gap: 2rem;
     }
 
-    .withMap {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "text"
-            "image"
-            "map";
-        gap: 2rem;
+    .noMap .rightTop {
+        grid-row: auto;
     }
 
     .imageContainer {
@@ -260,7 +279,7 @@
 
 @media (max-width: 640px) {
     .container {
-        padding: 80px 20px 40px;
+        padding: 0 20px 40px;
     }
 
     .content {
@@ -269,7 +288,7 @@
         -webkit-backdrop-filter: none;
         border-radius: 0;
         box-shadow: none;
-        padding: 1rem 0;
+        padding: 0.5rem 0 1rem;
     }
 
     .eventosGrid {
@@ -281,8 +300,7 @@
         border-radius: 1.25rem;
     }
 
-    .eventoContent,
-    .withMap {
+    .eventoContent {
         gap: 1.5rem;
     }
 
@@ -290,6 +308,7 @@
         font-size: 1.5rem;
     }
 
+    .imageContainer,
     .mapContainer {
         height: 250px;
     }

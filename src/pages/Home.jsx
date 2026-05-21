@@ -49,41 +49,62 @@ const ClockIcon = () => (
 /* ── Razones para participar ── */
 const WHY_CARDS = [
     {
-        icon: '🌿',
+        color: '#c45f52',
         title: 'Visibiliza la cultura rural',
         desc: 'Damos espacio a las expresiones culturales de las comunidades que pocas veces aparecen en medios tradicionales.',
     },
     {
-        icon: '🤝',
+        color: '#b08d3b',
         title: 'Fortalece el tejido social',
         desc: 'Cada evento compartido conecta vecinos, organizaciones y territorios, construyendo comunidad desde la diversidad.',
     },
     {
-        icon: '📣',
+        color: '#8a7c9b',
         title: 'Amplía tu convocatoria',
         desc: 'Llega a más personas interesadas en lo que ocurre cerca de ellas, de forma simple y sin costo.',
     },
     {
-        icon: '🗺️',
+        color: '#5a9ca8',
         title: 'Pon tu localidad en el mapa',
         desc: 'Cada actividad publicada suma a la memoria cultural del territorio y lo posiciona ante la región.',
     },
     {
-        icon: '🎨',
+        color: '#6f849a',
         title: 'Celebra tus tradiciones',
         desc: 'Artesanía, gastronomía, música, danza: todas las expresiones tienen cabida y merecen ser compartidas.',
     },
     {
-        icon: '🌱',
+        color: '#7f907c',
         title: 'Es libre y colaborativo',
         desc: 'AlmaNatura es una plataforma sin fines de lucro, construida con y para las comunidades de la región.',
     },
 ]
 
 /* ── Helpers ── */
+const normalizeFecha = (fecha) => {
+    if (!fecha) return ''
+    const raw = String(fecha).trim()
+    if (!raw) return ''
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+        return `${raw}T12:00:00`
+    }
+
+    if (/^\d{4}-\d{2}-\d{2}T/.test(raw)) {
+        return raw
+    }
+
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) {
+        const [day, month, year] = raw.split('/')
+        return `${year}-${month}-${day}T12:00:00`
+    }
+
+    return raw
+}
+
 const formatFecha = (fecha) => {
     if (!fecha) return ''
-    const date = new Date(fecha + 'T12:00:00')
+    const date = new Date(normalizeFecha(fecha))
     if (Number.isNaN(date.getTime())) return ''
     return new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'long' }).format(date)
 }
@@ -125,7 +146,7 @@ const Home = () => {
         setCurrentSlide((prev) => (prev - 1 + eventos.length) % eventos.length)
     }
 
-    // Auto-avance
+    // Auto-avance (comportamiento original)
     useEffect(() => {
         if (eventos.length > 1) {
             const id = setInterval(nextSlide, 5500)
@@ -149,17 +170,21 @@ const Home = () => {
         <div className={styles.container}>
             <div className={styles.content}>
 
+                <span className={styles.sectionKicker}>
+                    AlmaNatura · Cultura Rural
+                </span>
+
                 {/* ── HEADER ── */}
                 <header className={styles.header}>
-                    <h1 className={styles.sectionTitle}>Agenda Cultural Rural</h1>
+                    <h1 className={styles.sectionTitle}>Fundación AlmaNatura</h1>
                     <p className={styles.sectionSubtitle}>
-                        Encuentra y comparte actividades culturales cerca de ti.
+                        Agenda cultural rural para visibilizar, compartir y fortalecer la vida cultural de los territorios.
                     </p>
                 </header>
 
                 {/* ── CARRUSEL PRÓXIMOS EVENTOS ── */}
                 <section className={styles.carouselSection}>
-                    <p className={styles.carouselLabel}>Próximos eventos · AlmaNatura</p>
+                    <p className={styles.carouselLabel}>Próximos eventos · Fundación AlmaNatura</p>
 
                     {eventos.length === 0 ? (
                         <div className={styles.emptyState}>
@@ -279,15 +304,23 @@ const Home = () => {
 
                 {/* ── POR QUÉ PARTICIPAR ── */}
                 <section className={styles.whySection}>
-                    <h2 className={styles.whySectionTitle}>¿Por qué participar?</h2>
+                    <h2 className={styles.whySectionTitle}>¿Por qué participar en AlmaNatura?</h2>
                     <p className={styles.whySectionDesc}>
-                        AlmaNatura es la agenda cultural de las comunidades rurales de Chile.
-                        Aquí tu evento tiene el lugar que merece.
+                        La Fundación AlmaNatura impulsa esta agenda cultural rural para dar visibilidad a los eventos,
+                        conectar comunidades y poner en valor la cultura de cada territorio.
                     </p>
                     <div className={styles.whyGrid}>
                         {WHY_CARDS.map((card) => (
-                            <div key={card.title} className={styles.whyCard}>
-                                <span className={styles.whyIcon}>{card.icon}</span>
+                            <div
+                                key={card.title}
+                                className={styles.whyCard}
+                                style={{
+                                    '--card-color': card.color,
+                                    '--card-color-soft': `${card.color}1a`,
+                                    '--card-color-border': `${card.color}33`,
+                                }}
+                            >
+                                <span className={styles.whyAccent} />
                                 <h3>{card.title}</h3>
                                 <p>{card.desc}</p>
                             </div>

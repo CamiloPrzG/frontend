@@ -47,6 +47,27 @@ const getGoogleMapsEmbed = (ubicacionCode) => {
     }
 };
 
+const normalizeFecha = (fecha) => {
+    if (!fecha) return ''
+    const raw = String(fecha).trim()
+    if (!raw) return ''
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+        return `${raw}T12:00:00`
+    }
+
+    if (/^\d{4}-\d{2}-\d{2}T/.test(raw)) {
+        return raw
+    }
+
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) {
+        const [day, month, year] = raw.split('/')
+        return `${year}-${month}-${day}T12:00:00`
+    }
+
+    return raw
+}
+
 const Eventos = () => {
     const [eventos, setEventos] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -81,7 +102,7 @@ const Eventos = () => {
 
     const formatFecha = (fecha) => {
         if (!fecha) return ''
-        const date = new Date(fecha + 'T12:00:00')
+        const date = new Date(normalizeFecha(fecha))
         if (Number.isNaN(date.getTime())) return ''
         return new Intl.DateTimeFormat('es-CL', {
             day: 'numeric',
@@ -128,7 +149,7 @@ const Eventos = () => {
                 </div>
 
                 <p className={styles.subtitle}>
-                    Descubre las próximas actividades culturales, ferias y encuentros en diferentes localidades. 
+                    Descubre las próximas actividades culturales, ferias y encuentros en diferentes localidades.
                     Acompáñanos a vivir la cultura rural, conocer nuevas expresiones y fortalecer nuestras tradiciones.
                 </p>
 
@@ -141,13 +162,13 @@ const Eventos = () => {
                     ) : (
                         eventos.map((evento) => {
                             const mapUrl = getGoogleMapsEmbed(evento.mapa_url);
-                            
+
                             return (
                                 <article key={evento.id} className={styles.eventoCard}>
-                                    <div className={`${styles.eventoContent} ${mapUrl ? styles.withMap : ''}`}>
-                                        
-                                        {/* ================= CONTENIDO DE TEXTO ================= */}
-                                        <div className={styles.textBlock}>
+                                    <div className={`${styles.eventoContent} ${!mapUrl ? styles.noMap : ''}`}>
+                                        <div className={styles.leftTop}>
+                                            <h2 className={styles.eventoTitle}>{evento.titulo}</h2>
+
                                             <div className={styles.badgeRow}>
                                                 {evento.fecha && (
                                                     <div className={styles.badge}>
@@ -163,15 +184,15 @@ const Eventos = () => {
                                                 )}
                                             </div>
 
-                                            <h2 className={styles.eventoTitle}>{evento.titulo}</h2>
-
                                             {evento.localidad_texto && (
                                                 <div className={styles.location}>
                                                     <MapPin />
                                                     <span>{evento.localidad_texto}</span>
                                                 </div>
                                             )}
+                                        </div>
 
+                                        <div className={styles.leftBottom}>
                                             {evento.descripcion && (
                                                 <p className={styles.description}>
                                                     {evento.descripcion}
@@ -179,9 +200,8 @@ const Eventos = () => {
                                             )}
                                         </div>
 
-                                        {/* ================= SECCIÓN DE MULTIMEDIA ================= */}
-                                        <div className={styles.mediaSection}>
-                                            {evento.imagen_url && (
+                                        <div className={styles.rightTop}>
+                                            {evento.imagen_url ? (
                                                 <div className={styles.imageContainer}>
                                                     <img
                                                         src={evento.imagen_url}
@@ -190,9 +210,13 @@ const Eventos = () => {
                                                         loading="lazy"
                                                     />
                                                 </div>
+                                            ) : (
+                                                <div className={styles.mediaPlaceholder}>Sin imagen</div>
                                             )}
+                                        </div>
 
-                                            {mapUrl && (
+                                        <div className={styles.rightBottom}>
+                                            {mapUrl ? (
                                                 <div className={styles.mapContainer}>
                                                     <iframe
                                                         title={`Mapa de ${evento.titulo}`}
@@ -204,6 +228,8 @@ const Eventos = () => {
                                                         src={mapUrl}
                                                     />
                                                 </div>
+                                            ) : (
+                                                <div className={styles.mediaPlaceholder}>Sin mapa</div>
                                             )}
                                         </div>
                                     </div>

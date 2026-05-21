@@ -8,6 +8,7 @@ import {
     updateEvento,
 } from '../../services/api'
 import { useAuth } from '../../context/AuthContext'
+import styles from './AdminPanel.module.css'
 
 /* ================= COMPONENTE GESTIÓN DE EVENTOS ================= */
 
@@ -137,111 +138,137 @@ const AdminEventos = () => {
     /* ================= RENDERIZADO ================= */
 
     return (
-        <section className="page">
-            <header className="page-header">
-                <h1>Gestion de eventos</h1>
-                <p>Crea, edita o elimina actividades culturales.</p>
-            </header>
-            <div className="admin-actions">
-                <Link className="secondary-button" to="/">Volver a inicio</Link>
-            </div>
-            <div className="page-card">
-                <h2>{formTitle}</h2>
-                <form className="admin-form" onSubmit={handleSubmit}>
-                    <div className="form-field">
-                        <label htmlFor="titulo">Titulo</label>
-                        <input id="titulo" name="titulo" value={formData.titulo} onChange={handleChange} required />
-                    </div>
-                    <div className="form-field">
-                        <label htmlFor="descripcion">Descripcion</label>
-                        <textarea id="descripcion" name="descripcion" value={formData.descripcion} onChange={handleChange} rows="3" required />
-                    </div>
-                    <div className="form-field">
-                        <label htmlFor="fecha">Fecha</label>
-                        <input id="fecha" name="fecha" type="date" value={formData.fecha} onChange={handleChange} required />
-                    </div>
-                    <div className="form-field">
-                        <label htmlFor="hora">Hora</label>
-                        <input id="hora" name="hora" type="time" value={formData.hora} onChange={handleChange} required />
-                    </div>
-                    <div className="form-field">
-                        <label htmlFor="categoria_id">Categoria</label>
-                        <select id="categoria_id" name="categoria_id" value={formData.categoria_id} onChange={handleChange} required>
-                            <option value="">Selecciona</option>
-                            {categorias.map((categoria) => (
-                                <option key={categoria.id} value={categoria.id}>{categoria.nombre_categoria}</option>
-                            ))}
-                        </select>
-                    </div>
-                    <div className="form-field">
-                        <label htmlFor="localidad_texto">Localidad</label>
-                        <input
-                            id="localidad_texto"
-                            name="localidad_texto"
-                            value={formData.localidad_texto}
-                            onChange={handleChange}
-                            placeholder="Ej: San Pedro, Region Metropolitana"
-                            required
-                        />
-                    </div>
-                    <div className="form-field">
-                        <label htmlFor="imagen_url">Imagen (link)</label>
-                        <input id="imagen_url" name="imagen_url" value={formData.imagen_url} onChange={handleChange} required />
-                    </div>
-                    <div className="form-field">
-                        <label htmlFor="mapa_url">Mapa (link)</label>
-                        <input id="mapa_url" name="mapa_url" value={formData.mapa_url} onChange={handleChange} required />
-                    </div>
-                    <div className="admin-actions">
-                        <button type="submit" className="primary-button">Guardar</button>
-                        {editingId && (
-                            <button type="button" className="secondary-button" onClick={() => setEditingId(null)}>
-                                Cancelar
-                            </button>
+        <section className={styles.container}>
+            <div className={styles.content}>
+                <span className={styles.sectionKicker}>AlmaNatura · Gestión Cultural</span>
+
+                <header className={styles.header}>
+                    <h1 className={styles.title}>Gestión de eventos</h1>
+                    <p className={styles.subtitle}>
+                        Crea, edita o elimina actividades culturales para mantener la agenda actualizada.
+                    </p>
+                </header>
+
+                <div className={styles.toolbar}>
+                    <Link className={styles.buttonSecondary} to="/">Volver a inicio</Link>
+                </div>
+
+                <div className={styles.cardGrid}>
+                    <article className={`${styles.card} ${styles.w8}`}>
+                        <h2 className={styles.cardTitle}>{formTitle}</h2>
+                        <p className={styles.cardBody}>Completa la información del evento y guarda los cambios.</p>
+
+                        <form className={styles.form} onSubmit={handleSubmit}>
+                            <div className={styles.formGrid}>
+                                <div className={styles.field}>
+                                    <label htmlFor="titulo">Título</label>
+                                    <input id="titulo" name="titulo" value={formData.titulo} onChange={handleChange} required />
+                                </div>
+
+                                <div className={`${styles.field} ${styles.half}`}>
+                                    <label htmlFor="fecha">Fecha</label>
+                                    <input id="fecha" name="fecha" type="date" value={formData.fecha} onChange={handleChange} required />
+                                </div>
+
+                                <div className={`${styles.field} ${styles.half}`}>
+                                    <label htmlFor="hora">Hora</label>
+                                    <input id="hora" name="hora" type="time" value={formData.hora} onChange={handleChange} required />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label htmlFor="descripcion">Descripción</label>
+                                    <textarea id="descripcion" name="descripcion" value={formData.descripcion} onChange={handleChange} rows="3" required />
+                                </div>
+
+                                <div className={`${styles.field} ${styles.half}`}>
+                                    <label htmlFor="categoria_id">Categoría</label>
+                                    <select id="categoria_id" name="categoria_id" value={formData.categoria_id} onChange={handleChange} required>
+                                        <option value="">Selecciona</option>
+                                        {categorias.map((categoria) => (
+                                            <option key={categoria.id} value={categoria.id}>{categoria.nombre_categoria}</option>
+                                        ))}
+                                    </select>
+                                </div>
+
+                                <div className={`${styles.field} ${styles.half}`}>
+                                    <label htmlFor="localidad_texto">Localidad</label>
+                                    <input
+                                        id="localidad_texto"
+                                        name="localidad_texto"
+                                        value={formData.localidad_texto}
+                                        onChange={handleChange}
+                                        placeholder="Ej: San Pedro, Región Metropolitana"
+                                        required
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label htmlFor="imagen_url">Imagen (link)</label>
+                                    <input id="imagen_url" name="imagen_url" value={formData.imagen_url} onChange={handleChange} required />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label htmlFor="mapa_url">Mapa (link)</label>
+                                    <input id="mapa_url" name="mapa_url" value={formData.mapa_url} onChange={handleChange} required />
+                                </div>
+                            </div>
+
+                            <div className={styles.actions}>
+                                <button type="submit" className={styles.buttonPrimary}>Guardar</button>
+                                {editingId && (
+                                    <button type="button" className={styles.buttonSecondary} onClick={() => setEditingId(null)}>
+                                        Cancelar
+                                    </button>
+                                )}
+                            </div>
+
+                            {error && <p className={styles.errorText}>{error}</p>}
+                        </form>
+                    </article>
+
+                    <article className={`${styles.card} ${styles.w4}`}>
+                        <h2 className={styles.cardTitle}>Consejos para publicar</h2>
+                        <p className={styles.helperText}>Usa textos claros y datos verificables para facilitar la asistencia.</p>
+                        <ul className={styles.list}>
+                            <li className={styles.listItem}>Usa un título corto y claro.</li>
+                            <li className={styles.listItem}>Incluye fecha, hora y lugar exactos.</li>
+                            <li className={styles.listItem}>Agrega imagen y mapa cuando sea posible.</li>
+                        </ul>
+                    </article>
+
+                    <article className={`${styles.card} ${styles.w12}`}>
+                        <h2 className={styles.cardTitle}>Eventos registrados</h2>
+                        {isLoading ? (
+                            <p className={styles.cardBody}>Cargando eventos...</p>
+                        ) : eventosOrdenados.length === 0 ? (
+                            <p className={styles.cardBody}>No hay eventos registrados.</p>
+                        ) : (
+                            <ul className={styles.list}>
+                                {eventosOrdenados.map((evento) => (
+                                    <li key={evento.id} className={styles.listItem}>
+                                        <div>
+                                            <strong>{evento.titulo}</strong>
+                                            <p className={styles.itemMeta}>{evento.fecha?.slice(0, 10)} · {evento.estado}</p>
+                                        </div>
+                                        <div className={styles.actions}>
+                                            {canApprove && evento.estado === 'pendiente' && (
+                                                <button type="button" className={styles.buttonSecondary} onClick={() => handleApprove(evento)}>
+                                                    Aprobar
+                                                </button>
+                                            )}
+                                            <button type="button" className={styles.buttonSecondary} onClick={() => handleEdit(evento)}>
+                                                Editar
+                                            </button>
+                                            <button type="button" className={styles.buttonDanger} onClick={() => handleDelete(evento.id)}>
+                                                Eliminar
+                                            </button>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
                         )}
-                    </div>
-                    {error && <p className="helper-text error-text">{error}</p>}
-                </form>
-            </div>
-            <div className="page-card">
-                <h2>Eventos registrados</h2>
-                {isLoading ? (
-                    <p>Cargando eventos...</p>
-                ) : eventosOrdenados.length === 0 ? (
-                    <p>No hay eventos registrados.</p>
-                ) : (
-                    <ul className="admin-list">
-                        {eventosOrdenados.map((evento) => (
-                            <li key={evento.id}>
-                                <div>
-                                    <strong>{evento.titulo}</strong>
-                                    <p>{evento.fecha?.slice(0, 10)} - {evento.estado}</p>
-                                </div>
-                                <div className="admin-actions">
-                                    {canApprove && evento.estado === 'pendiente' && (
-                                        <button type="button" className="secondary-button" onClick={() => handleApprove(evento)}>
-                                            Aprobar
-                                        </button>
-                                    )}
-                                    <button type="button" className="secondary-button" onClick={() => handleEdit(evento)}>
-                                        Editar
-                                    </button>
-                                    <button type="button" className="danger-button" onClick={() => handleDelete(evento.id)}>
-                                        Eliminar
-                                    </button>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </div>
-            <div className="page-card">
-                <h2>Consejos para publicar</h2>
-                <ul className="steps-list">
-                    <li>Usa un titulo corto y claro.</li>
-                    <li>Incluye fecha, hora y lugar exactos.</li>
-                    <li>Si puedes, agrega un mapa o referencia simple.</li>
-                </ul>
+                    </article>
+                </div>
             </div>
         </section>
     )

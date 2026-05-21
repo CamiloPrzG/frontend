@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getAgentes, getEventos } from '../../services/api'
 import { useAuth } from '../../context/AuthContext'
+import styles from './AdminPanel.module.css'
 
 /* ================= COMPONENTE DASHBOARD ADMIN ================= */
 
@@ -30,39 +31,58 @@ const AdminDashboard = () => {
     /* ================= RENDERIZADO ================= */
 
     return (
-        <section className="page">
-            <header className="page-header">
-                <h1>Panel administrativo</h1>
-                <p>Acceso rapido para gestionar eventos y usuarios.</p>
-            </header>
-            <div className="admin-actions">
-                <Link className="secondary-button" to="/">Volver a inicio</Link>
-            </div>
-            <div className="admin-grid">
-                <div className="page-card admin-card">
-                    <h2>Eventos</h2>
-                    <p>Crea, edita o elimina actividades culturales.</p>
-                    <div className="admin-actions">
-                        <Link className="primary-button" to="/admin/eventos">Gestionar eventos</Link>
-                    </div>
+        <section className={styles.container}>
+            <div className={styles.content}>
+                <span className={styles.sectionKicker}>AlmaNatura · Gestión Cultural</span>
+
+                <header className={styles.header}>
+                    <h1 className={styles.title}>Panel administrativo</h1>
+                    <p className={styles.subtitle}>
+                        Acceso rápido para gestionar eventos, agentes culturales y el estado general de la plataforma.
+                    </p>
+                </header>
+
+                <div className={styles.toolbar}>
+                    <Link className={styles.buttonSecondary} to="/">Volver a inicio</Link>
                 </div>
-                <div className="page-card admin-card">
-                    <h2>Agentes culturales</h2>
-                    <p>Administra quienes pueden publicar en la agenda.</p>
-                    <div className="admin-actions">
-                        <Link className="secondary-button" to="/admin/agentes">Gestionar agentes</Link>
-                    </div>
-                </div>
-                <div className="page-card admin-card">
-                    <h2>Estado general</h2>
-                    <ul className="admin-list">
-                        <li>Eventos publicados: {stats.publicados}</li>
-                        <li>Eventos pendientes: {stats.pendientes}</li>
-                        <li>Agentes activos: {stats.agentes}</li>
-                    </ul>
-                    <div className="admin-actions">
-                        <button type="button" className="ghost-button" onClick={logout}>Cerrar sesion</button>
-                    </div>
+
+                <div className={styles.cardGrid}>
+                    <article className={`${styles.card} ${styles.w4}`}>
+                        <h2 className={styles.cardTitle}>Eventos</h2>
+                        <p className={styles.cardBody}>Crea, edita o elimina actividades culturales.</p>
+                        <div className={styles.cardActions}>
+                            <Link className={styles.buttonPrimary} to="/admin/eventos">Gestionar eventos</Link>
+                        </div>
+                    </article>
+
+                    <article className={`${styles.card} ${styles.w4}`}>
+                        <h2 className={styles.cardTitle}>Agentes culturales</h2>
+                        <p className={styles.cardBody}>Administra quiénes pueden publicar en la agenda.</p>
+                        <div className={styles.cardActions}>
+                            <Link className={styles.buttonSecondary} to="/admin/agentes">Gestionar agentes</Link>
+                        </div>
+                    </article>
+
+                    <article className={`${styles.card} ${styles.w4}`}>
+                        <h2 className={styles.cardTitle}>Estado general</h2>
+                        <ul className={styles.statusList}>
+                            <li className={styles.statusRow}>
+                                <span>Eventos publicados</span>
+                                <span className={styles.statusValue}>{stats.publicados}</span>
+                            </li>
+                            <li className={styles.statusRow}>
+                                <span>Eventos pendientes</span>
+                                <span className={styles.statusValue}>{stats.pendientes}</span>
+                            </li>
+                            <li className={styles.statusRow}>
+                                <span>Agentes activos</span>
+                                <span className={styles.statusValue}>{stats.agentes}</span>
+                            </li>
+                        </ul>
+                        <div className={styles.cardActions}>
+                            <button type="button" className={styles.buttonGhost} onClick={logout}>Cerrar sesión</button>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>

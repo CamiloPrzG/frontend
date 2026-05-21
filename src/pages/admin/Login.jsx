@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import styles from './Login.module.css'
 
 /* ================= COMPONENTE LOGIN ================= */
 
@@ -37,14 +38,19 @@ const Login = () => {
     /* ================= RENDERIZADO ================= */
 
     return (
-        <section className="page">
-            <header className="page-header">
-                <h1>Acceso administrativo</h1>
-                <p>Ingresa con tus credenciales para gestionar eventos y agentes.</p>
-            </header>
-            <div className="page-card">
-                <form className="admin-form" aria-label="Formulario de acceso" onSubmit={handleSubmit}>
-                    <div className="form-field">
+        <section className={styles.container}>
+            <div className={styles.content}>
+                <span className={styles.sectionKicker}>AlmaNatura · Gestión Cultural</span>
+
+                <header className={styles.header}>
+                    <h1 className={styles.title}>Acceso administrativo</h1>
+                    <p className={styles.subtitle}>
+                        Ingresa con tus credenciales para gestionar eventos, agentes y contenidos de la agenda cultural.
+                    </p>
+                </header>
+
+                <form className={styles.form} aria-label="Formulario de acceso" onSubmit={handleSubmit}>
+                    <div className={styles.field}>
                         <label htmlFor="correo">Correo</label>
                         <input
                             id="correo"
@@ -56,8 +62,9 @@ const Login = () => {
                             required
                         />
                     </div>
-                    <div className="form-field">
-                        <label htmlFor="contrasena">Contrasena</label>
+
+                    <div className={styles.field}>
+                        <label htmlFor="contrasena">Contraseña</label>
                         <input
                             id="contrasena"
                             name="contrasena"
@@ -67,10 +74,15 @@ const Login = () => {
                             required
                         />
                     </div>
-                    <button type="submit" className="primary-button">Ingresar</button>
+
+                    <button type="submit" className={styles.submitButton}>Ingresar</button>
                 </form>
-                {error && <p className="helper-text error-text">{error}</p>}
-                <p className="helper-text">Si eres agente cultural, solicita acceso a un administrador.</p>
+
+                {error && <p className={styles.errorText}>{error}</p>}
+
+                <p className={styles.helperText}>
+                    Si eres agente cultural y no tienes acceso, solicita habilitación a un administrador.
+                </p>
             </div>
         </section>
     )

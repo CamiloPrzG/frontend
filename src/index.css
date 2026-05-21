@@ -11,7 +11,7 @@
   --focus: rgba(28, 25, 23, 0.6);
   --accent: #7f907c;
   --spacing: 24px;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 * {
@@ -33,6 +33,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: var(--text-main);
+  line-height: 1.6;
 }
 
 h1,
@@ -84,7 +85,7 @@ ul {
 
 .main-content {
   flex: 1;
-  padding: 6.5rem var(--spacing) 2.5rem;
+  padding: 0.5rem var(--spacing) 2.5rem;
   transition: margin-left 0.3s ease;
 }
 
@@ -271,7 +272,7 @@ ul {
 
   .main-content {
     margin-left: 0;
-    padding: 7rem var(--spacing) 2rem;
+    padding: 6.5rem var(--spacing) 2rem;
   }
 }
 
