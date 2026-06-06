@@ -93,7 +93,7 @@ const AdminAgentes = () => {
                 <p>Crea y administra quienes pueden publicar eventos.</p>
             </header>
             <div className="admin-actions">
-                <Link className="secondary-button" to="/">Volver a inicio</Link>
+                <Link className="secondary-button" to="/admin">Volver al panel</Link>
             </div>
             <div className="page-card">
                 <h2>Nuevo agente</h2>

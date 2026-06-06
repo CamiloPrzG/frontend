@@ -65,14 +65,27 @@
     margin-bottom: 3rem;
 }
 
-.carouselLabel {
+.carouselLabelDesktop {
+    font-family: 'Zilla Slab', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgb(28, 25, 23);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+}
+
+.carouselLabelMobile {
     font-family: 'Roboto Condensed', sans-serif;
     font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: rgb(28, 25, 23);
-    margin-bottom: 1rem;
+    margin: 0 0 1rem;
+}
+
+.carouselLabelMobile {
+    display: none;
 }
 
 .carousel {
@@ -427,7 +440,12 @@
 
 @media (max-width: 640px) {
     .container {
-        padding: 0 1rem 3rem;
+        padding: 0 0 3rem;
+    }
+
+    .sectionKicker,
+    .header {
+        display: none;
     }
 
     .content {
@@ -437,6 +455,41 @@
         border-radius: 0;
         box-shadow: none;
         padding: 1rem 0;
+    }
+
+    .carouselSection {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+    }
+
+    .carousel {
+        border-radius: 0;
+    }
+
+    .carouselDescription {
+        display: none;
+    }
+
+    .carouselLink {
+        display: none;
+    }
+
+    .carouselLabelDesktop {
+        display: none;
+    }
+
+    .carouselLabelMobile {
+        display: block;
+        font-family: 'Zilla Slab', serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: rgb(28, 25, 23);
+        margin: 0 0 0.4rem;
+        padding-left: 1rem;
+        letter-spacing: 0.05em;
+        text-transform: none;
+        line-height: 1.1;
     }
 
     .sectionTitle {
@@ -460,6 +513,9 @@
     .carouselBtn {
         width: 34px;
         height: 34px;
+        top: 100px;
+        bottom: auto;
+        transform: translateY(-50%);
     }
 
     .carouselBtnPrev {

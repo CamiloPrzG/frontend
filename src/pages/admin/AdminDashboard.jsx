@@ -15,7 +15,7 @@ const AdminDashboard = () => {
     useEffect(() => {
         const loadStats = async () => {
             try {
-                const [eventos, agentes] = await Promise.all([getEventos(), getAgentes()])
+                const [eventos, agentes] = await Promise.all([getEventos(true), getAgentes()])
                 const publicados = eventos.filter((evento) => evento.estado === 'publicado').length
                 const pendientes = eventos.filter((evento) => evento.estado === 'pendiente').length
                 const agentesActivos = agentes.filter((agente) => agente.esta_activo).length
@@ -43,7 +43,7 @@ const AdminDashboard = () => {
                 </header>
 
                 <div className={styles.toolbar}>
-                    <Link className={styles.buttonSecondary} to="/">Volver a inicio</Link>
+                    <Link className={styles.buttonSecondary} to="/">Inicio del sitio</Link>
                 </div>
 
                 <div className={styles.cardGrid}>
@@ -59,7 +59,7 @@ const AdminDashboard = () => {
                         <h2 className={styles.cardTitle}>Agentes culturales</h2>
                         <p className={styles.cardBody}>Administra quiénes pueden publicar en la agenda.</p>
                         <div className={styles.cardActions}>
-                            <Link className={styles.buttonSecondary} to="/admin/agentes">Gestionar agentes</Link>
+                            <Link className={styles.buttonPrimary} to="/admin/agentes">Gestionar agentes</Link>
                         </div>
                     </article>
 

@@ -386,6 +386,10 @@
         padding: 0.5rem 0 1rem;
     }
 
+    .sectionKicker {
+        display: none;
+    }
+
     .heroPanel {
         padding: 1.2rem;
     }

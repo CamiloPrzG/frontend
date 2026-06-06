@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { Camera, Mail, MessageCircle } from 'lucide-react'
+import { Camera, LogIn, Mail, MessageCircle } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import styles from './Navbar.module.css'
 
@@ -49,9 +49,15 @@ const Navbar = ({ isMobile }) => {
 
 const NavbarMobile = ({ currentSection }) => {
     const [isOpen, setIsOpen] = useState(false)
+    const drawerRef = useRef(null)
+    const menuButtonRef = useRef(null)
+    const firstLinkRef = useRef(null)
 
     const toggleMenu = () => setIsOpen((open) => !open)
-    const closeMenu = () => setIsOpen(false)
+    const closeMenu = useCallback(() => {
+        setIsOpen(false)
+        menuButtonRef.current?.focus()
+    }, [])
 
     useEffect(() => {
         if (isOpen) {
@@ -65,20 +71,69 @@ const NavbarMobile = ({ currentSection }) => {
         }
     }, [isOpen])
 
+    useEffect(() => {
+        if (!isOpen) return undefined
+
+        const focusableSelector = [
+            'a[href]',
+            'button:not([disabled])',
+            'textarea:not([disabled])',
+            'input:not([disabled])',
+            'select:not([disabled])',
+            '[tabindex]:not([tabindex="-1"])',
+        ].join(',')
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                closeMenu()
+                return
+            }
+
+            if (event.key !== 'Tab') return
+
+            const focusableElements = Array.from(drawerRef.current?.querySelectorAll(focusableSelector) || [])
+            if (focusableElements.length === 0) return
+
+            const firstElement = focusableElements[0]
+            const lastElement = focusableElements[focusableElements.length - 1]
+
+            if (event.shiftKey && document.activeElement === firstElement) {
+                event.preventDefault()
+                lastElement.focus()
+            } else if (!event.shiftKey && document.activeElement === lastElement) {
+                event.preventDefault()
+                firstElement.focus()
+            }
+        }
+
+        firstLinkRef.current?.focus()
+        document.addEventListener('keydown', handleKeyDown)
+
+        return () => {
+            document.removeEventListener('keydown', handleKeyDown)
+        }
+    }, [closeMenu, isOpen])
+
     const logoRingColor = getLogoRing(currentSection.color)
 
     return (
         <>
             <header className={styles.mobileHeader}>
-                <span className={styles.headerBrand}>AGENDA CULTURAL RURAL</span>
+                <NavLink to="/login" className={styles.mobileLoginButton} aria-label="Acceder">
+                    <LogIn size={24} />
+                </NavLink>
+
+                <img src="/images/almaLogo.jpg" alt="Fundacion AlmaNatura" className={styles.mobileLogo} />
+
                 <button
+                    ref={menuButtonRef}
                     className={`${styles.hamburger} ${isOpen ? styles.hamburgerOpen : ''}`}
                     onClick={toggleMenu}
-                    aria-label="Abrir menu"
+                    aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+                    aria-expanded={isOpen}
+                    aria-controls="menu-principal-movil"
                 >
-                    <span className={styles.hamburgerLine}></span>
-                    <span className={styles.hamburgerLine}></span>
-                    <span className={styles.hamburgerLine}></span>
+                    Menú
                 </button>
             </header>
 
@@ -94,7 +149,10 @@ const NavbarMobile = ({ currentSection }) => {
                             onClick={closeMenu}
                         />
                         <motion.nav
+                            id="menu-principal-movil"
+                            ref={drawerRef}
                             className={styles.drawer}
+                            aria-label="Menú principal"
                             initial={{ x: '-100%' }}
                             animate={{ x: 0 }}
                             exit={{ x: '-100%' }}
@@ -114,9 +172,10 @@ const NavbarMobile = ({ currentSection }) => {
                             </div>
 
                             <div className={styles.navContent}>
-                                {links.map((link) => (
+                                {links.map((link, index) => (
                                     <NavLink
                                         key={link.to}
+                                        ref={index === 0 ? firstLinkRef : undefined}
                                         to={link.to}
                                         className={({ isActive }) =>
                                             `${styles.navLink} ${isActive ? styles.active : ''}`

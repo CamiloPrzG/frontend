@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import styles from './Login.module.css'
 
@@ -76,6 +76,8 @@ const Login = () => {
                     </div>
 
                     <button type="submit" className={styles.submitButton}>Ingresar</button>
+
+                    <Link className={styles.backButton} to="/">Volver al inicio</Link>
                 </form>
 
                 {error && <p className={styles.errorText}>{error}</p>}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import TextSizeControls from '../components/TextSizeControls'
 
 const MainLayout = ({ children }) => {
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 1024)
@@ -32,6 +33,7 @@ const MainLayout = ({ children }) => {
                 {children}
             </main>
             <Footer />
+            <TextSizeControls isMobile={isMobile} />
         </div>
     )
 }

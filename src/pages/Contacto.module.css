@@ -385,31 +385,126 @@
 
 @media (max-width: 640px) {
     .container {
-        padding: 0 1rem 2.2rem;
+        padding: 0 0 2rem;
     }
 
-    .shell {
+    .content {
+        background: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 1rem 0;
+    }
+
+    .header {
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
+
+    .sectionTitle {
+        font-size: 2rem;
+    }
+
+    .sectionSubtitle {
+        margin-bottom: 2rem;
+        font-size: 1rem;
+    }
+
+    .heroPanel {
+        padding: 0.8rem;
+        border-radius: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .panelTitle {
+        font-size: 1.1rem;
+    }
+
+    .panelText {
+        font-size: 0.9rem;
+    }
+
+    .panelCard {
+        padding: 0.6rem 0.7rem;
+        border-radius: 0.8rem;
+    }
+
+    .panelCard h3 {
+        font-size: 0.9rem;
+    }
+
+    .panelCard p {
+        font-size: 0.82rem;
+    }
+
+    .formGrid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-top: 0.5rem;
+    }
+
+    .formCard,
+    .contactCard {
         padding: 1rem;
-        gap: 0.9rem;
         border-radius: 1rem;
     }
 
-    .title {
-        font-size: clamp(1.9rem, 10vw, 2.3rem);
+    .sectionHeader {
+        margin-bottom: 0.5rem;
     }
 
-    .lead {
-        font-size: 0.98rem;
-        line-height: 1.7;
+    .subSectionTitle {
+        font-size: 1.4rem;
     }
 
-    .heroPanel,
-    .formCard,
-    .contactCard {
-        padding: 0.9rem;
+    .sectionDesc {
+        font-size: 0.9rem;
+    }
+
+    .form {
+        gap: 0.6rem;
+    }
+
+    .field {
+        gap: 0.3rem;
+    }
+
+    .field input,
+    .field textarea {
+        padding: 0.75rem 0.85rem;
+        font-size: 0.95rem;
+    }
+
+    .field textarea {
+        min-height: 100px;
     }
 
     .submitButton {
         width: 100%;
+        min-width: auto;
+        padding: 0.9rem 1rem;
+    }
+
+    .contactTitle {
+        font-size: 1.1rem;
+    }
+
+    .contactItem {
+        padding: 0.6rem 0.7rem;
+        border-radius: 0.8rem;
+    }
+
+    .contactLabel {
+        font-size: 0.72rem;
+    }
+
+    .contactItem a,
+    .contactItem p {
+        font-size: 0.88rem;
+    }
+
+    .sectionKicker {
+        display: none;
     }
 }

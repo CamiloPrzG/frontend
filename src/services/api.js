@@ -41,8 +41,17 @@ export const getMe = async () => {
 
 /* ================= SERVICIOS DE EVENTOS ================= */
 
-export const getEventos = async () => {
-    const response = await api.get('/eventos')
+export const getEventos = async (options = false) => {
+    const params = typeof options === 'boolean'
+        ? (options ? { gestion: 1 } : {})
+        : options
+
+    const response = await api.get('/eventos', { params })
+    return response.data
+}
+
+export const getEvento = async (id) => {
+    const response = await api.get(`/eventos/${id}`)
     return response.data
 }
 

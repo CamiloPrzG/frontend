@@ -5,7 +5,6 @@ import { useNavigate } from 'react-router-dom'
 import { getEventos } from '../services/api'
 import styles from './Home.module.css'
 
-/* ── Íconos SVG inline (sin depender de lucide-react) ── */
 const ChevronLeft = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -126,8 +125,9 @@ const Home = () => {
         let mounted = true
         const load = async () => {
             try {
-                const data = await getEventos()
-                if (mounted) setEventos(Array.isArray(data) ? data.slice(0, 2) : [])
+                const data = await getEventos({ per_page: 2 })
+                const eventosData = Array.isArray(data) ? data : data.data
+                if (mounted) setEventos(Array.isArray(eventosData) ? eventosData.slice(0, 2) : [])
             } catch {
                 if (mounted) setEventos([])
             } finally {
@@ -176,15 +176,18 @@ const Home = () => {
 
                 {/* ── HEADER ── */}
                 <header className={styles.header}>
+                    <br />
                     <h1 className={styles.sectionTitle}>Fundación AlmaNatura</h1>
                     <p className={styles.sectionSubtitle}>
-                        Agenda cultural rural para visibilizar, compartir y fortalecer la vida cultural de los territorios.
+                        Agenda cultural rural para visibilizar, compartir y fortalecer la cultura de los territorios.
                     </p>
                 </header>
 
                 {/* ── CARRUSEL PRÓXIMOS EVENTOS ── */}
                 <section className={styles.carouselSection}>
-                    <p className={styles.carouselLabel}>Próximos eventos · Fundación AlmaNatura</p>
+                    <p className={styles.carouselLabelDesktop}>Próximos eventos:</p>
+                    <br />
+                    <p className={styles.carouselLabelMobile}>Próximos eventos</p>
 
                     {eventos.length === 0 ? (
                         <div className={styles.emptyState}>

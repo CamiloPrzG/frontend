@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useState, useRef } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import {
     createEvento,
     deleteEvento,
@@ -13,10 +13,13 @@ import styles from './AdminPanel.module.css'
 /* ================= COMPONENTE GESTIÓN DE EVENTOS ================= */
 
 const AdminEventos = () => {
-    const { user } = useAuth()
+    const { user, logout } = useAuth()
+    const navigate = useNavigate()
     const [eventos, setEventos] = useState([])
     const [categorias, setCategorias] = useState([])
     const [isLoading, setIsLoading] = useState(true)
+    const [searchQuery, setSearchQuery] = useState('')
+    const tituloRef = useRef(null)
     const [formData, setFormData] = useState({
         titulo: '',
         descripcion: '',
@@ -25,6 +28,7 @@ const AdminEventos = () => {
         imagen_url: '',
         mapa_url: '',
         localidad_texto: '',
+        asistencia_real: '',
         categoria_id: '',
     })
     const [editingId, setEditingId] = useState(null)
@@ -35,7 +39,7 @@ const AdminEventos = () => {
     const loadData = async () => {
         try {
             const [eventosData, categoriasData] = await Promise.all([
-                getEventos(),
+                getEventos(true),
                 getCategorias(),
             ])
             setEventos(Array.isArray(eventosData) ? eventosData : [])
@@ -83,6 +87,7 @@ const AdminEventos = () => {
                 imagen_url: '',
                 mapa_url: '',
                 localidad_texto: '',
+                asistencia_real: '',
                 categoria_id: '',
             })
             setEditingId(null)
@@ -102,8 +107,11 @@ const AdminEventos = () => {
             imagen_url: evento.imagen_url || '',
             mapa_url: evento.mapa_url || '',
             localidad_texto: evento.localidad_texto || '',
+            asistencia_real: evento.asistencia_real?.toString() || '',
             categoria_id: evento.categoria_id?.toString() || '',
         })
+        tituloRef.current?.focus()
+        tituloRef.current?.scrollIntoView({ behavior: 'smooth' })
     }
 
     const handleDelete = async (id) => {
@@ -132,8 +140,27 @@ const AdminEventos = () => {
     const formTitle = editingId ? 'Editar evento' : 'Nuevo evento'
 
     const eventosOrdenados = useMemo(() => {
-        return [...eventos].sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''))
-    }, [eventos])
+        const query = searchQuery.toLowerCase().trim()
+        const filtrados = eventos.filter((evento) => {
+            const creadorNombre = evento.usuario
+                ? `${evento.usuario.nombre} ${evento.usuario.apellido}`
+                : ''
+            const creadorCorreo = evento.usuario?.correo_electronico || ''
+            return (
+                (evento.titulo || '').toLowerCase().includes(query) ||
+                (evento.descripcion || '').toLowerCase().includes(query) ||
+                (evento.localidad_texto || '').toLowerCase().includes(query) ||
+                creadorNombre.toLowerCase().includes(query) ||
+                creadorCorreo.toLowerCase().includes(query)
+            )
+        })
+        return filtrados.sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''))
+    }, [eventos, searchQuery])
+
+    const getMetricPercent = (value, maxValue) => {
+        if (!maxValue) return 0
+        return Math.max(6, Math.round((value / maxValue) * 100))
+    }
 
     /* ================= RENDERIZADO ================= */
 
@@ -150,7 +177,19 @@ const AdminEventos = () => {
                 </header>
 
                 <div className={styles.toolbar}>
-                    <Link className={styles.buttonSecondary} to="/">Volver a inicio</Link>
+                    {user?.rol === 'administrador' ? (
+                        <Link className={styles.buttonSecondary} to="/admin">Volver al panel</Link>
+                    ) : (
+                        <button
+                            className={styles.buttonSecondary}
+                            onClick={() => {
+                                logout()
+                                navigate('/login')
+                            }}
+                        >
+                            Cerrar sesión
+                        </button>
+                    )}
                 </div>
 
                 <div className={styles.cardGrid}>
@@ -162,7 +201,7 @@ const AdminEventos = () => {
                             <div className={styles.formGrid}>
                                 <div className={styles.field}>
                                     <label htmlFor="titulo">Título</label>
-                                    <input id="titulo" name="titulo" value={formData.titulo} onChange={handleChange} required />
+                                    <input id="titulo" name="titulo" ref={tituloRef} value={formData.titulo} onChange={handleChange} required />
                                 </div>
 
                                 <div className={`${styles.field} ${styles.half}`}>
@@ -202,6 +241,19 @@ const AdminEventos = () => {
                                     />
                                 </div>
 
+                                <div className={`${styles.field} ${styles.half}`}>
+                                    <label htmlFor="asistencia_real">Asistencia real</label>
+                                    <input
+                                        id="asistencia_real"
+                                        name="asistencia_real"
+                                        type="number"
+                                        min="0"
+                                        value={formData.asistencia_real}
+                                        onChange={handleChange}
+                                        placeholder="Cantidad de personas que asistieron"
+                                    />
+                                </div>
+
                                 <div className={styles.field}>
                                     <label htmlFor="imagen_url">Imagen (link)</label>
                                     <input id="imagen_url" name="imagen_url" value={formData.imagen_url} onChange={handleChange} required />
@@ -228,7 +280,7 @@ const AdminEventos = () => {
 
                     <article className={`${styles.card} ${styles.w4}`}>
                         <h2 className={styles.cardTitle}>Consejos para publicar</h2>
-                        <p className={styles.helperText}>Usa textos claros y datos verificables para facilitar la asistencia.</p>
+                        <p className={styles.helperText}>Usa textos claros y datos verificables para facilitar la asistencia. Luego podrás comparar las vistas con la asistencia real.</p>
                         <ul className={styles.list}>
                             <li className={styles.listItem}>Usa un título corto y claro.</li>
                             <li className={styles.listItem}>Incluye fecha, hora y lugar exactos.</li>
@@ -238,17 +290,76 @@ const AdminEventos = () => {
 
                     <article className={`${styles.card} ${styles.w12}`}>
                         <h2 className={styles.cardTitle}>Eventos registrados</h2>
+                        
+                        <div className={styles.searchBar}>
+                            <input
+                                type="text"
+                                className={styles.searchInput}
+                                placeholder="Buscar por título, descripción o localidad..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                        </div>
+
                         {isLoading ? (
                             <p className={styles.cardBody}>Cargando eventos...</p>
                         ) : eventosOrdenados.length === 0 ? (
-                            <p className={styles.cardBody}>No hay eventos registrados.</p>
+                            <p className={styles.cardBody}>
+                                {searchQuery ? 'No se encontraron eventos para esta búsqueda.' : 'No hay eventos registrados.'}
+                            </p>
                         ) : (
                             <ul className={styles.list}>
                                 {eventosOrdenados.map((evento) => (
                                     <li key={evento.id} className={styles.listItem}>
-                                        <div>
-                                            <strong>{evento.titulo}</strong>
-                                            <p className={styles.itemMeta}>{evento.fecha?.slice(0, 10)} · {evento.estado}</p>
+                                        <div className={styles.eventItemMain}>
+                                            <div>
+                                                <strong>{evento.titulo}</strong>
+                                                <p className={styles.itemMeta}>
+                                                    {evento.fecha?.slice(0, 10)} · {evento.estado}
+                                                    {evento.usuario && ` · Creado por: ${evento.usuario.nombre} ${evento.usuario.apellido} (${evento.usuario.correo_electronico})`}
+                                                </p>
+                                            </div>
+
+                                            <div className={styles.metricsBlock}>
+                                                <div className={styles.metricsHeader}>
+                                                    <span className={styles.metricsLabel}>Impacto de la publicación</span>
+                                                    <span className={styles.metricsValue}>{evento.vistas || 0} vistas / {evento.asistencia_real || 0} asistentes</span>
+                                                </div>
+
+                                                <div className={styles.metricsChart}>
+                                                    {(() => {
+                                                        const views = Number(evento.vistas || 0)
+                                                        const attendance = Number(evento.asistencia_real || 0)
+                                                        const maxValue = Math.max(views, attendance, 1)
+
+                                                        return (
+                                                            <>
+                                                                <div className={styles.metricRow}>
+                                                                    <span>Vistas</span>
+                                                                    <div className={styles.metricBarTrack}>
+                                                                        <div
+                                                                            className={`${styles.metricBar} ${styles.metricBarViews}`}
+                                                                            style={{ width: `${getMetricPercent(views, maxValue)}%` }}
+                                                                        />
+                                                                    </div>
+                                                                    <strong>{views}</strong>
+                                                                </div>
+
+                                                                <div className={styles.metricRow}>
+                                                                    <span>Asistencia</span>
+                                                                    <div className={styles.metricBarTrack}>
+                                                                        <div
+                                                                            className={`${styles.metricBar} ${styles.metricBarAttendance}`}
+                                                                            style={{ width: `${getMetricPercent(attendance, maxValue)}%` }}
+                                                                        />
+                                                                    </div>
+                                                                    <strong>{attendance}</strong>
+                                                                </div>
+                                                            </>
+                                                        )
+                                                    })()}
+                                                </div>
+                                            </div>
                                         </div>
                                         <div className={styles.actions}>
                                             {canApprove && evento.estado === 'pendiente' && (
