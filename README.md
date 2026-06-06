@@ -173,7 +173,3 @@ server {
 ## Variables de entorno
 
 - `VITE_API_URL`: URL del backend API (default: `http://127.0.0.1:8000/api`)
-
-## Licencia
-
-MIT
